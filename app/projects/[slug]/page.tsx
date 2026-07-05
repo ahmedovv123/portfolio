@@ -47,6 +47,7 @@ export default async function Project({
               alt={title || ''}
               className='object-cover'
               fill
+              sizes='(max-width: 768px) 100vw, 768px'
             />
           </div>
         )}

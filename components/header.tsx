@@ -21,6 +21,9 @@ export default function Header() {
           <li className='transition-colors hover:text-foreground'>
             <Link href='/contact'>Contact</Link>
           </li>
+          <li className='transition-colors hover:text-foreground'>
+            <Link href='/cv'>CV</Link>
+          </li>
         </ul>
 
         <div>
