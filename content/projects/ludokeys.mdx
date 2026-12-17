@@ -1,0 +1,101 @@
+---
+title: Ludokeys
+summary:
+  Online store for custom printed keycaps - a 3D configurator, an AI designer,
+  and an in-house print pipeline from order to printer.
+image: /images/projects/ludokeys.jpg
+author: 'Ahmet Ahmedov'
+publishedAt: '2026-12-16'
+---
+
+[Website](https://ludokeys.com)
+
+Ludokeys is an online store I run that sells custom XDA PBT keycaps for
+mechanical keyboards. The caps are dye-sublimation printed on the top and all
+four sides, and we print them ourselves in Bulgaria. Customers either design
+their own set in a configurator, or buy ready-made kits and accessories from
+the shop.
+
+The idea: gamers and keyboard enthusiasts want keycaps for their own game, team,
+or stream, and Bulgarian (phonetic and BDS Cyrillic) legends are hard to find
+ready-made. On Ludokeys a customer uploads a photo, draws, or types something,
+sees it on their own keyboard in 3D, and orders. The order then goes all the way
+to the printer in the workshop.
+
+## Features
+
+- **3D configurator** - design every key with photos, drawings, text, icons, and
+  fonts, then preview the result on the customer's keyboard in real time
+  (three.js)
+- **Exact compatibility** - keyboard models are imported from QMK and grouped by
+  brand, size (60% to 100%), and standard (ANSI / ISO / hybrid). A kit is
+  checked against the customer's model key by key (key code and width), never
+  "fits most keyboards".
+- **AI designer** - Claude proposes complete design variants for the customer's
+  keyboard (layout, colours, icons, and legends) through structured output
+- **Generated product photos** - Gemini turns screenshots of the 3D view into
+  realistic product photos for the landing page and the shop, until real photos
+  exist
+- **One store, one order** - configurator designs and shop products share a
+  single order and admin panel. Stock, campaign limits, and batches are handled
+  in one place.
+- **Server-side print files** - when a batch is created, the server renders the
+  colour layer, white layer, test sheet, and a PNG per keycap from the saved
+  design, with the same drawing module as the configurator. Print quality never
+  depends on the customer's device.
+- **Print agent** - a small Windows `.exe` on the workshop laptop pulls pending
+  print jobs from the site over HTTPS. It prints them through the Epson driver
+  with the sublimation settings and reports printer status and ink levels back
+  to the admin panel.
+- **Payments** - Stripe Checkout charges the card upfront; cash on delivery is
+  also available
+- **Bilingual** - Bulgarian and English, with SEO and structured data
+
+## Technologies
+
+- **Next.js 16** - App Router with Cache Components, Server Actions, and
+  `proxy.ts`
+- **React 19 + Tailwind CSS 4** - custom design system for the public pages
+- **three.js** - real-time 3D keyboard and keycap rendering
+- **@napi-rs/canvas + opentype.js** - server-side rendering of print files
+  with embedded fonts
+- **PostgreSQL + Prisma 7** - orders, designs, batches, stock, and keyboard
+  models
+- **Better Auth** - email/password and Google sign-in
+- **Anthropic Claude** - the AI designer, with structured output and prompt
+  caching
+- **Google Gemini** - image generation for product photos
+- **Stripe** - hosted Checkout and webhooks
+- **Cloudflare R2, Turnstile** - file storage and bot protection
+- **React Email + Resend** - transactional emails
+- **PostHog** - product analytics with consent
+- **next-intl** - Bulgarian / English
+- **Node.js SEA** - the Windows print agent, built as one executable
+- **Docker Compose + Caddy + Cloudflare** - self-hosted on a Hetzner VPS with
+  separate prod and dev environments
+- **Vitest + Playwright** - tests against a real Postgres database
+
+## Architecture highlights
+
+- **One drawing module, two places** - the same rendering code draws keycaps
+  in the browser configurator and the print files on the server, so the
+  customer prints exactly what they designed
+- **Frozen designs** - placing an order freezes the design, so later edits never
+  change what gets printed
+- **Outbound-only printing** - the workshop printer is never exposed to the
+  internet. The agent polls the site, and if the laptop is off, jobs simply
+  wait.
+- **Decisions on record** - Architecture Decision Records and a shared glossary
+  cover choices such as building the store in-house instead of using Shopify,
+  how card payments are taken, and how printing works
+
+## Why this project
+
+Ludokeys connects software to a physical product: a customer's design in the
+browser ends up as a printed keycap set, and the code covers the whole path in
+between - 3D design, AI assistance, payments, print file generation, and a
+desktop agent that drives the printer.
+
+---
+
+_Live at [ludokeys.com](https://ludokeys.com)_

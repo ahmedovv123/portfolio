@@ -1,0 +1,64 @@
+---
+title: Boncho
+summary:
+  Free app that keeps your receipts and warranties - scan the receipt's QR
+  code and get reminded before the warranty runs out.
+image: /images/projects/boncho.jpg
+author: 'Ahmet Ahmedov'
+publishedAt: '2026-09-29'
+---
+
+[Website](https://boncho.app)
+
+Boncho is a small, free personal project: a digital archive for purchases. You
+snap the receipt at the checkout, Boncho keeps it with the warranty card and a
+product photo, and emails you a month before the warranty runs out.
+
+The problem it solves: in Bulgaria the legal warranty is at least two years,
+and you prove it with the receipt. But receipts are printed on thermal paper
+that fades within months, so the receipt is often unreadable exactly when you
+need it. The photo in Boncho doesn't fade.
+
+## Features
+
+- **Receipt QR scanning** - reads the QR code on Bulgarian fiscal receipts from
+  the live camera and fills in the date, total, and receipt number. Older
+  receipts in leva are converted to euro at the fixed rate.
+- **Warranty tracking** - every purchase shows its warranty status, with
+  reminder emails 30 days before it ends
+- **Show in store** - a full-screen receipt viewer to show the document at the
+  counter
+- **Warranty claim letter** - drafts a claim letter from a saved purchase
+- **Families and hand-over** - share purchases with a family, or hand a
+  purchase over to another user, for example when selling the product
+- **Spending page** - totals over priced purchases
+- **Search, filters, and sorting** across the archive
+- **Your data stays yours** - export everything as a ZIP, or delete the account
+- **Installable PWA** - works like a phone app, in English and Bulgarian, with
+  a light and dark theme
+
+## Technologies
+
+- **Next.js 16** - App Router, Server Actions, and `proxy.ts`
+- **React 19 + Tailwind CSS 4 + shadcn/ui** - a "thermal paper" design with
+  torn-receipt card edges
+- **Clerk** - authentication, localized to Bulgarian
+- **Neon (PostgreSQL) + Drizzle ORM**
+- **Vercel Blob** - direct client uploads for documents, past the 4.5 MB
+  function request limit
+- **jsQR** - QR code reading from the camera
+- **Resend + React Email** - warranty reminders, transfer emails, and
+  onboarding emails with one-click unsubscribe
+- **Vercel** - hosting in Frankfurt next to the data, Cron Jobs for daily
+  reminders, and Web Analytics with redacted URLs
+
+## Why this project
+
+Boncho is a small product, carried from idea to launch: a clear real-world
+problem, a focused feature set, attention to privacy and SEO (sitemap,
+hreflang, JSON-LD, warranty guides), and a design that makes a dull task
+pleasant.
+
+---
+
+_Live at [boncho.app](https://boncho.app)_
