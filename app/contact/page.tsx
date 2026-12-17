@@ -1,4 +1,11 @@
+import type { Metadata } from 'next'
 import ContactForm from '@/components/contact-form'
+
+export const metadata: Metadata = {
+  title: 'Contact',
+  description:
+    'Get in touch with Ahmet Ahmedov about full-stack and AI engineering roles and contracts.'
+}
 
 export default function Contact() {
   return (

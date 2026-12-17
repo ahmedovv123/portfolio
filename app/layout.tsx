@@ -7,6 +7,7 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 
 import { cn } from '@/lib/utils'
+import { siteDescription, siteUrl } from '@/lib/site'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
 const playfair = Playfair_Display({
@@ -15,8 +16,25 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: "Ahmet Ahmedov",
-  description: "Portfolio",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'Ahmet Ahmedov | Full-stack engineer',
+    template: '%s | Ahmet Ahmedov'
+  },
+  description: siteDescription,
+  authors: [{ name: 'Ahmet Ahmedov', url: siteUrl }],
+  openGraph: {
+    type: 'website',
+    url: siteUrl,
+    siteName: 'Ahmet Ahmedov',
+    title: 'Ahmet Ahmedov | Full-stack engineer',
+    description: siteDescription,
+    locale: 'en_US'
+  },
+  twitter: {
+    card: 'summary_large_image',
+    creator: '@0xahmedov'
+  }
 };
 
 export default function RootLayout({

@@ -1,25 +1,46 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
+import { notFound } from 'next/navigation'
+import { ArrowLeftIcon } from '@radix-ui/react-icons'
 
 import { formatDate } from '@/lib/utils'
 import MDXContent from '@/components/mdx-content'
-import { ArrowLeftIcon } from '@radix-ui/react-icons'
 import { getProjectBySlug, getProjects } from '@/lib/projects'
-import { notFound } from 'next/navigation'
 
 export async function generateStaticParams() {
   const projects = await getProjects()
-  const slugs = projects.map(project => ({ slug: project.slug }))
+  return projects.map(project => ({ slug: project.slug }))
+}
 
-  return slugs
+export async function generateMetadata({
+  params
+}: PageProps<'/projects/[slug]'>): Promise<Metadata> {
+  const { slug } = await params
+  const project = await getProjectBySlug(slug)
+
+  if (!project) {
+    notFound()
+  }
+
+  const { title, summary, image } = project.metadata
+
+  return {
+    title,
+    description: summary,
+    openGraph: {
+      title,
+      description: summary,
+      type: 'article',
+      images: image ? [image] : undefined
+    }
+  }
 }
 
 export default async function Project({
-                                        params
-                                      }: {
-  params: { slug: string }
-}) {
-  const { slug } = params
+  params
+}: PageProps<'/projects/[slug]'>) {
+  const { slug } = await params
   const project = await getProjectBySlug(slug)
 
   if (!project) {
@@ -47,6 +68,7 @@ export default async function Project({
               alt={title || ''}
               className='object-cover'
               fill
+              priority
               sizes='(max-width: 768px) 100vw, 768px'
             />
           </div>

@@ -1,5 +1,12 @@
+import type { Metadata } from 'next'
 import Projects from '@/components/projects'
 import { getProjects } from '@/lib/projects'
+
+export const metadata: Metadata = {
+  title: 'Projects',
+  description:
+    'Products and projects built by Ahmet Ahmedov, including Uslugo and Agent I.'
+}
 
 export default async function ProjectsPage() {
   const projects = await getProjects()

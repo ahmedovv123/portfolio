@@ -2,47 +2,35 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { ProjectMetadata } from '@/lib/projects'
-import { formatDate } from '@/lib/utils'
 
 export default function Projects({
-                                   projects
-                                 }: {
+  projects
+}: {
   projects: ProjectMetadata[]
 }) {
   return (
-    <ul className='grid grid-cols-1 gap-8 sm:grid-cols-2'>
+    <ul className='grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2'>
       {projects.map(project => (
-        <li key={project.slug} className='group relative'>
-          <Link href={`/projects/${project.slug}`}>
+        <li key={project.slug} className='group'>
+          <Link href={`/projects/${project.slug}`} className='block'>
             {project.image && (
-              <div className='relative h-72 w-full overflow-hidden bg-muted sm:h-60'>
+              <div className='relative h-72 w-full overflow-hidden rounded-lg bg-muted sm:h-60'>
                 <Image
                   src={project.image}
                   alt={project.title || ''}
                   fill
                   sizes='(max-width: 640px) 100vw, 50vw'
-                  className='rounded-lg object-cover object-center transition-transform duration-500 group-hover:scale-105'
+                  className='object-cover object-top transition-transform duration-500 group-hover:scale-105'
                 />
               </div>
             )}
 
-            <div
-              className='absolute inset-[1px] rounded-lg bg-background/70 opacity-0 transition-opacity duration-500 group-hover:opacity-100'
-            />
-
-            <div
-              className='absolute inset-x-0 bottom-0 translate-y-2 px-6 py-5 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100'
-            >
-              <h2 className='title line-clamp-1 text-xl no-underline'>
-                {project.title}
-              </h2>
-              <p className='line-clamp-1 text-sm text-muted-foreground'>
-                {project.summary}
-              </p>
-              <p className='text-xs font-light text-muted-foreground'>
-                {formatDate(project.publishedAt ?? '')}
-              </p>
-            </div>
+            <h2 className='mt-5 font-serif text-xl font-bold underline decoration-transparent decoration-2 underline-offset-4 transition-colors group-hover:decoration-border'>
+              {project.title}
+            </h2>
+            <p className='mt-2 line-clamp-2 text-sm font-light text-muted-foreground'>
+              {project.summary}
+            </p>
           </Link>
         </li>
       ))}

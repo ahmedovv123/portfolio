@@ -6,7 +6,9 @@
 
 Full-stack engineer with 5+ years of experience building production web
 applications across the frontend and backend. Founder of **Arenix Ltd**, where I
-build **Agent I** - an AI receptionist SaaS for beauty salons. Recently
+build and run my own products: **Uslugo**, a nationwide marketplace for local
+services in Bulgaria with AI search, and **Agent I**, an AI receptionist SaaS
+for beauty salons (now paused). Recently
 focused on full-stack delivery, AI-assisted engineering, and modernizing team
 workflows through intelligent tooling. Integrates AI agents (Cursor, Claude,
 Codex) as collaborative assistants - optimizing prompts, planning before
@@ -19,6 +21,11 @@ AI-native development practices.
 
 ## **Key Achievements**
 
+- Built and launched **Uslugo** ([uslugo.bg](https://uslugo.bg)) - a
+  nationwide two-sided marketplace for local services in Bulgaria with AI search
+  by meaning (Claude + Voyage AI embeddings in pgvector), managed leads, a
+  Stripe-backed credit ledger, moderation tooling, and self-hosted Docker
+  infrastructure.
 - Founded **Arenix Ltd** and launched **Agent I**
   ([agent-i.org](https://agent-i.org)) - a production SaaS AI receptionist for
   beauty salons with multi-channel booking across Facebook Messenger, Instagram
@@ -36,22 +43,30 @@ AI-native development practices.
 ## **Technical Skills**
 
 - Programming Languages: JavaScript, TypeScript
-- Development: Node.js, Express.js, Vue.js, Next.js, React.js, Nuxt.js, Nitro
-- AI & Developer Tooling: Cursor, Claude, Codex, MCP (Model Context Protocol),
-  Prompt Engineering, AI Agents & Skills
-- Databases: MongoDB, PostgreSQL
-- Version Control & Deployment: Git, GitHub, GitLab, Docker
+- Development: Node.js, Express.js, Vue.js, Next.js, React.js, Nuxt.js, Nitro,
+  Tailwind CSS
+- AI: Anthropic Claude API, Vercel AI SDK, embeddings and vector search
+  (Voyage AI, pgvector), tool calling, ElevenLabs voice agents
+- AI & Developer Tooling: Claude Code, Cursor, Codex, MCP (Model Context
+  Protocol), Prompt Engineering, AI Agents & Skills
+- Databases: PostgreSQL (Drizzle ORM, Neon, pgvector), MongoDB
+- Integrations: Stripe, Meta Graph API, Google Calendar API, Resend, Better
+  Auth, Clerk, Cloudflare R2
+- Testing: Vitest, Cypress
+- Version Control & Deployment: Git, GitHub, GitLab, Docker, Docker Compose,
+  Caddy, Vercel
 
 ## **Experience**
 
 ### Arenix Ltd • Founder & Full Stack Engineer - 2025 – Present
 
-- Founded Arenix Ltd to build Agent I, an AI receptionist SaaS for beauty
-  salons.
-- Own end-to-end product development - architecture, integrations (Meta, Google
-  Calendar, Stripe, ElevenLabs, DIDWW), billing, and deployment on Vercel.
-- Drive go-to-market: pricing tiers, onboarding flow, and multi-channel customer
-  acquisition for salon owners.
+- Founded Arenix Ltd to build and run my own products: Uslugo (live) and
+  Agent I (now paused).
+- Own end-to-end product development - domain modeling, architecture,
+  integrations (Stripe, Meta, Google Calendar, ElevenLabs, DIDWW, Claude,
+  Voyage AI), billing, and deployment on Vercel and a self-hosted VPS.
+- Drive go-to-market: pricing, onboarding flows, SEO, and outreach automation
+  to acquire businesses and salon owners.
 
 ### High-Powered-Help • Senior Front-End Developer (Vue 3) - 2025 – Present
 
@@ -85,7 +100,22 @@ AI-native development practices.
 
 ## **Projects**
 
-### Agent I by Arenix Ltd (2025 – Present)
+### Uslugo by Arenix Ltd (2026 – Present)
+
+- Built a nationwide marketplace for local services in Bulgaria, where
+  customers find businesses by service and city and send requests that become
+  leads.
+- Role: Founder & full-stack development - Next.js 16 monolith with
+  framework-free domain modules, PostgreSQL with Drizzle and pgvector, Better
+  Auth, Stripe credit packs and Pro subscription, Cloudflare R2, Web Push, and
+  Docker Compose hosting behind Caddy and Cloudflare.
+- Key Achievement: Shipped search by meaning - Claude reads plain-sentence
+  queries and Voyage AI embeddings match them to services and price items even
+  when customers and businesses use different words, with keyword search as a
+  fallback.
+- Website: [uslugo.bg](https://uslugo.bg)
+
+### Agent I by Arenix Ltd (2025, now paused)
 
 - Founded and built a SaaS AI receptionist for beauty salons that automates
   client conversations and appointment booking across Facebook Messenger,
@@ -94,7 +124,7 @@ AI-native development practices.
   APIs, Google Calendar sync, Stripe billing, Clerk auth, ElevenLabs voice
   agents, and DIDWW SIP trunking with dedicated numbers per salon.
 - Key Achievement: Shipped a multi-channel AI agent (Vercel AI SDK tool calling)
-  that books appointments in 30+ languages with live calendar availability,
+  that booked appointments in 30+ languages with live calendar availability,
   sub-8-second reply times, and zero manual coordination across channels.
 - Website: [agent-i.org](https://agent-i.org)
 

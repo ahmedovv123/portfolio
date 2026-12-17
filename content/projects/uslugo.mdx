@@ -1,0 +1,113 @@
+---
+title: Uslugo
+summary:
+  Nationwide marketplace for local services in Bulgaria - AI search by meaning,
+  managed leads, reviews, and paid credits.
+image: /images/projects/uslugo.jpg
+author: 'Ahmet Ahmedov'
+publishedAt: '2026-12-17'
+---
+
+[Website](https://uslugo.bg)
+
+Uslugo is a product of my company, **Arenix Ltd**. It is a Bulgarian
+marketplace for finding local services: electricians,
+plumbers, cleaners, mechanics, photographers, and more. It covers every town in
+Bulgaria. Customers find a business by service and city, compare prices,
+reviews, and how fast a business replies, and then contact it. Businesses get
+leads from customer requests.
+
+The problem it solves: finding a trustworthy local tradesperson in Bulgaria
+means searching across Google, Facebook groups, OLX, and word of mouth. Small
+businesses have little SEO and no online reputation. Uslugo puts discovery,
+trust, and contact in one place. Customer contact details stay private until
+the customer chooses to share them.
+
+## Features
+
+- **Search by meaning** - customers can type a plain sentence ("имам теч в
+  банята", "I have a leak in the bathroom"). Claude reads the sentence, and
+  Voyage AI embeddings in pgvector match it to services and price items even
+  when the customer and the business use different words. Plain keyword search
+  is always the fallback.
+- **Requests and leads** - one request reaches every business that offers that
+  service in that city. A business can start a conversation only by responding
+  to a lead, and a request expires after 14 days.
+- **Conversations** - in-app chat with photo attachments, email notifications,
+  and Web Push notifications sent from our own server.
+- **Price lists** - businesses list priced work in their own words (exact,
+  range, "from", or per hour / m² / piece). This data feeds a nationwide
+  "Typical price" page for each service.
+- **Trust signals** - reviews from signed-in customers with a verified email,
+  verified business phone numbers, and response rate and response time
+  measured from how each business actually handles its leads.
+- **Credits and Pro plan** - businesses buy credit packs with Stripe Checkout
+  and spend them on leads through a credit ledger with expiry, refunds, and
+  chargeback handling. The Pro subscription adds a labelled "Sponsored"
+  placement.
+- **AI assist for businesses** - Claude drafts replies to leads, and an
+  "auto-prepare" feature fills a business profile from its own website or
+  public social profile.
+- **Admin and growth tooling** - moderation and reports, taxonomy and location
+  management, Google Places import by niche and city, an outreach mailbox
+  (IMAP/SMTP), and an autopilot that prepares and emails prospects within
+  limits an admin sets.
+- **Bilingual and SEO-first** - Bulgarian at the root and English under `/en`,
+  with hreflang, structured data (LocalBusiness, BreadcrumbList), a sitemap,
+  and IndexNow pings whenever a profile changes.
+
+## Technologies
+
+- **Next.js 16** - App Router monolith, Server Actions, and `after()` for
+  background work. Business logic lives in framework-free domain modules.
+- **React 19 + Tailwind CSS 4** - mobile-first UI built on a custom design
+  system
+- **PostgreSQL + Drizzle ORM** - migrations, pgvector with HNSW indexes for
+  semantic search
+- **Better Auth** - self-hosted email/password and Google sign-in, with
+  verification and password reset by emailed code
+- **Anthropic Claude** - reads search sentences, drafts lead replies, and
+  extracts business data
+- **Voyage AI** - multilingual embeddings (Bulgarian included) for search by
+  meaning
+- **Stripe** - credit packs, the Pro subscription, refunds, and webhooks
+- **Cloudflare R2** - public and private buckets in the EU. Images are
+  re-encoded to WebP with Sharp and EXIF data is removed, and private files are
+  served through presigned URLs.
+- **next-intl** - Bulgarian / English locales with shared slugs
+- **PostHog (EU)** - product analytics, only with the user's consent
+- **Resend, Nodemailer, ImapFlow** - transactional email and the outreach
+  inbox
+- **Docker Compose + Caddy + Cloudflare** - self-hosted on a VPS, with a
+  standalone Next.js image, a migration image, and a cron service
+- **Vitest + PGlite** - domain tests against in-memory Postgres with pgvector
+
+## Architecture highlights
+
+- **Domain-driven monolith** - more than 40 domain modules (requests, credits,
+  moderation, discovery, payments, and more) with no framework code inside, so
+  they are easy to test. A shared glossary (`CONTEXT.md`) defines the product
+  terms.
+- **Decisions on record** - more than 50 Architecture Decision Records cover
+  each significant choice, from the credit ledger to hosting and the AI
+  features.
+- **Credit ledger** - an append-only ledger with purchased and bonus credits
+  that expire and are spent in a fixed order, automatic refunds, and
+  chargeback holds
+- **Privacy by design** - GDPR deletion requests, deleted businesses leave a
+  placeholder so conversations and reviews are kept, and visitor hashes for
+  stats are erased daily
+- **Resilient AI** - embeddings refresh in the background after each write,
+  with a daily catch-up job. A failure at an AI provider never breaks the user
+  flow.
+
+## Why this project
+
+Uslugo is a full product built end to end by one person: domain modeling,
+payments, AI search, moderation, SEO, growth automation, and self-hosted
+infrastructure. It is a production marketplace with two sides, real business
+rules, and real users.
+
+---
+
+_Live at [uslugo.bg](https://uslugo.bg)_

@@ -1,137 +1,96 @@
-import React from 'react'
-import { getPostBySlug, getPosts } from "@/lib/posts";
-import { notFound } from "next/navigation";
-import Link from "next/link";
-import { ArrowLeftIcon } from "@radix-ui/react-icons";
-import Image from "next/image";
-import MDXContent from "@/components/mdx-content";
-import { formatDate } from "@/lib/utils";
-import Head from "next/head";
-import { Metadata } from "next";
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import Image from 'next/image'
+import { notFound } from 'next/navigation'
+import { ArrowLeftIcon } from '@radix-ui/react-icons'
+
+import { formatDate } from '@/lib/utils'
+import MDXContent from '@/components/mdx-content'
+import { getPostBySlug, getPosts } from '@/lib/posts'
 
 export async function generateStaticParams() {
   const posts = await getPosts()
-  const slugs = posts.map(post => ({ slug: post.slug }))
-
-  return slugs
+  return posts.map(post => ({ slug: post.slug }))
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata | unknown> {
-  const { slug } = params
+export async function generateMetadata({
+  params
+}: PageProps<'/posts/[slug]'>): Promise<Metadata> {
+  const { slug } = await params
   const post = await getPostBySlug(slug)
 
-  if (!post)
+  if (!post) {
     notFound()
+  }
 
-  const { metadata } = post
-  const { title, image, summary, keywords, author } = metadata
+  const { title, image, summary, keywords, author } = post.metadata
+  const images = image ? [{ url: image, width: 1200, height: 600 }] : undefined
 
-  const data = {
+  return {
     title,
     description: summary,
-    authors: [author],
-    metadataBase: new URL('https://ahmetahmedov.com'),
+    authors: author ? [{ name: author }] : undefined,
     keywords,
     openGraph: {
       title,
       description: summary,
       type: 'article',
-      images: new Array<unknown>(),
-
+      images
     },
     twitter: {
       title,
       description: summary,
-      images: new Array<unknown>()
+      images
     }
   }
-
-  if (image) {
-    data.openGraph.images.push(
-      {
-        url: image,
-        width: 1200,
-        height: 600
-      }
-    )
-
-    data.twitter.images.push(
-      {
-        url: image,
-        width: 1200,
-        height: 600
-      }
-    )
-  }
-
-  return data
 }
 
-export default async function Post({ params }: { params: { slug: string } }) {
-
-  const { slug } = params
+export default async function Post({ params }: PageProps<'/posts/[slug]'>) {
+  const { slug } = await params
   const post = await getPostBySlug(slug)
 
-  if (!post)
+  if (!post) {
     notFound()
+  }
 
   const { metadata, content } = post
-  const { title, image, author, publishedAt, summary, keywords } = metadata
+  const { title, image, author, publishedAt } = metadata
 
   return (
-    <>
-      <Head>
-        <title>{title}</title>
-        <meta name="description" content={summary} />
-        <meta name="keywords" content={keywords} />
+    <section className='pb-24 pt-32'>
+      <div className='container max-w-3xl'>
+        <Link
+          href='/posts'
+          className='mb-8 inline-flex items-center gap-2 text-sm font-light text-muted-foreground transition-colors hover:text-foreground'
+        >
+          <ArrowLeftIcon className='h-5 w-5' />
+          <span>Back to posts</span>
+        </Link>
 
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={summary} />
-        <meta property="og:image" content={image} />
-        <meta property="og:type" content='article' />
+        {image && (
+          <div className='relative mb-6 h-96 w-full overflow-hidden rounded-lg'>
+            <Image
+              src={image}
+              alt={title || ''}
+              className='object-cover'
+              fill
+              priority
+              sizes='(max-width: 768px) 100vw, 768px'
+            />
+          </div>
+        )}
 
-        <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={summary} />
-        <meta name="twitter:image" content={image} />
+        <header>
+          <h1 className='title'>{title}</h1>
+          <p className='mt-3 text-xs text-muted-foreground'>
+            {author} / {formatDate(publishedAt ?? '')}
+          </p>
+        </header>
 
-      </Head>
-      <section className='pb-24 pt-32'>
-        <div className='container max-w-3xl'>
-          <Link
-            href='/posts'
-            className='mb-8 inline-flex items-center gap-2 text-sm font-light text-muted-foreground transition-colors hover:text-foreground'
-          >
-            <ArrowLeftIcon className='h-5 w-5'/>
-            <span>Back to posts</span>
-          </Link>
-
-          {image && (
-            <div className='relative mb-6 h-96 w-full overflow-hidden rounded-lg'>
-              <Image
-                src={image}
-                alt={title || ''}
-                className='object-cover'
-                fill
-              />
-            </div>
-          )}
-
-          <header>
-            <h1 className='title'>{title}</h1>
-            <p className='mt-3 text-xs text-muted-foreground'>
-              {author} / {formatDate(publishedAt ?? '')}
-            </p>
-          </header>
-
-          <main className='prose mt-16 dark:prose-invert'>
-            <MDXContent source={content}/>
-          </main>
-
-          {/*<footer className='mt-16'>*/}
-          {/*  <NewsletterForm/>*/}
-          {/*</footer>*/}
-        </div>
-      </section>
-    </>
+        <main className='prose mt-16 dark:prose-invert'>
+          <MDXContent source={content} />
+        </main>
+      </div>
+    </section>
   )
 }

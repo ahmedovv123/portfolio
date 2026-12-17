@@ -1,9 +1,16 @@
+import type { Metadata } from 'next'
 import { getCV } from '@/lib/cv'
 import MDXContent from "@/components/mdx-content";
 import React from "react";
 import { notFound } from "next/navigation";
 
-export default async function PostsPage() {
+export const metadata: Metadata = {
+  title: 'CV',
+  description:
+    'CV of Ahmet Ahmedov, full-stack engineer and founder of Arenix Ltd.'
+}
+
+export default async function CVPage() {
   const cv = await getCV()
 
   if (!cv)

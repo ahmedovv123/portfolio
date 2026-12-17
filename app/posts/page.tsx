@@ -1,5 +1,12 @@
+import type { Metadata } from 'next'
 import { getPosts } from '@/lib/posts'
 import PostsWithSearch from '@/components/posts-with-search'
+
+export const metadata: Metadata = {
+  title: 'Posts',
+  description:
+    'Articles by Ahmet Ahmedov on web development.'
+}
 
 export default async function PostsPage() {
   const posts = await getPosts()
